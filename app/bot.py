@@ -22,4 +22,10 @@ async def echo(message: types.Message):
 @dp.message(Command("time"))
 async def time_handler(message: types.Message):
     now = datetime.now().strftime("%H:%M:%S")
-    await message.answer(f"Hozirgi vaqt: {now}")           
+    await message.answer(f"Hozirgi vaqt: {now}")  
+
+async def main():
+    print("Bot started ...")
+    await dp.start_polling(Bot) 
+
+asyncio.run(main())         
