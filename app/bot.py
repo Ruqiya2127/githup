@@ -3,6 +3,7 @@ from aiogram import Bot, Dispatcher
 from app.bot import BOT_TOKEN
 from aiogram import types
 from aiogram.filters import Command
+from datetime import datetime
 from dotenv import load_dotenv
 import asyncio
 load_dotenv()
@@ -16,4 +17,9 @@ async def start_handler(message: types.Message):
 
 @dp.message()
 async def echo(message: types.Message):
-    await message.answer(message.text)        
+    await message.answer(message.text) 
+
+@dp.message(Command("time"))
+async def time_handler(message: types.Message):
+    now = datetime.now().strftime("%H:%M:%S")
+    await message.answer(f"Hozirgi vaqt: {now}")           
