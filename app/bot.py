@@ -14,4 +14,6 @@ dp = Dispatcher()
 async def start_handler(message: types.Message):
     await message.answer("Salom! Bot ishga tushdi ")
 
-        
+@dp.message()
+async def echo(message: types.Message):
+    await message.answer(message.text)        
